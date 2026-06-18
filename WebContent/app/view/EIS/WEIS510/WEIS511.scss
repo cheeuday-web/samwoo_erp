@@ -1,0 +1,627 @@
+// WEIS511 - LOT 추적관리 전용 스타일
+
+// LOT 카드 스타일
+.lot-card {
+  min-width: 220px;
+  // max-width: 220px;
+  min-height: 120px;
+  background: #fff;
+  // border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  font-family: 'Pretendard', Arial, sans-serif;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// LOT 카드 헤더
+.lot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 8px;
+}
+
+// LOT 배지 그룹
+.lot-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+// LOT 번호
+.lot-number {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  color: #6d28d9;
+  background: #f5f3ff;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+// LOT 제목 영역
+.lot-title {
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lot-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lot-code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  letter-spacing: 0.3px;
+}
+
+// LOT ID
+.lot-id {
+  font-weight: 700;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+// LOT 배지
+.lot-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  // 원자재 배지
+  &.badge-raw {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  // 부재료 배지
+  &.badge-sub {
+    background: #f3e5f5;
+    color: #6b21a8;
+  }
+
+  // 사급자재 배지
+  &.badge-consigned {
+    background: #ffe0b2;
+    color: #e65100;
+  }
+
+  // 제품 배지
+  &.badge-product {
+    background: #c8e6c9;
+    color: #1b5e20;
+  }
+
+  // 조립품 배지
+  &.badge-assembly {
+    background: #ffcdd2;
+    color: #c62828;
+  }
+
+  // 반제품 배지
+  &.badge-semi {
+    background: #fef08a;
+    color: #854d0e;
+  }
+
+  // 완제품 배지
+  &.badge-finish {
+    background: #d8b4fe;
+    color: #6b21a8;
+  }
+
+  // legacy: 원자재 배지
+  &.badge-rm {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  // legacy: 진행중 배지
+  &.badge-wip {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  // legacy: 완제품 배지
+  &.badge-fg {
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+}
+
+// 레벨 배지 스타일
+.level-badge {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-family: 'Courier New', monospace;
+
+  // 레벨 1 - 원재료
+  &.level-1 {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+  }
+
+  // 레벨 2 - 반제품/중간재
+  &.level-2 {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  // 레벨 3 - 중간 조립품
+  &.level-3 {
+    background: #fed7aa;
+    color: #92400e;
+    border: 1px solid #fdba74;
+  }
+
+  // 레벨 4 - 최종 산출물/제품
+  &.level-4 {
+    background: #c8e6c9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+  }
+
+  // 레벨 5 이상
+  &.level-5,
+  &.level-6,
+  &.level-7,
+  &.level-8,
+  &.level-9 {
+    background: #e1bee7;
+    color: #4a148c;
+    border: 1px solid #ce93d8;
+  }
+}
+
+// LOT 카드 본문
+.lot-body {
+  margin: 4px 0 2px;
+  font-size: 11px;
+  color: #374151;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  // gap: 6px;
+}
+
+// LOT 정보 행
+.lot-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 !important;
+  border-bottom: 1px dashed #e5e7eb;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  &.qty-row {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    padding: 7px 9px;
+    margin-top: 2px;
+    border-bottom: none;
+  }
+
+  .lot-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    min-width: 52px;
+  }
+
+  .lot-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #111827;
+    text-align: right;
+    word-break: break-all;
+    max-width: 140px;
+    &.date {
+      color: #0f766e;
+      font-size: 11px;
+    }
+
+    &.qty {
+      font-size: 13px;
+      font-weight: 700;
+
+      &.input {
+        color: #dc2626;
+      }
+
+      &.output {
+        color: #16a34a;
+      }
+    }
+  }
+}
+
+// LOT 정보 라인 (legacy)
+.lot-line {
+  margin-bottom: 4px;
+  word-break: break-word;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// LOT 카드 푸터
+.lot-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #4b5563;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 6px;
+  margin-top: 6px;
+
+  strong {
+    font-weight: 600;
+    color: #1f2937;
+  }
+}
+
+// 상태별 스타일 - 원자재
+.status-raw {
+  border-left: 6px solid #3b82f6;
+  background: #f0f9ff;
+
+  .lot-id {
+    color: #1e40af;
+  }
+}
+
+// 상태별 스타일 - 부재료
+.status-sub {
+  border-left: 6px solid #9c27b0;
+  background: #f3e5f5;
+
+  .lot-id {
+    color: #6b21a8;
+  }
+}
+
+// 상태별 스타일 - 사급자재
+.status-consigned {
+  border-left: 6px solid #ff6f00;
+  background: #fff3e0;
+
+  .lot-id {
+    color: #e65100;
+  }
+}
+
+// 상태별 스타일 - 제품
+.status-product {
+  border-left: 6px solid #43a047;
+  background: #e8f5e9;
+
+  .lot-id {
+    color: #1b5e20;
+  }
+}
+
+// 상태별 스타일 - 조립품
+.status-assembly {
+  border-left: 6px solid #e53935;
+  background: #ffebee;
+
+  .lot-id {
+    color: #c62828;
+  }
+}
+
+// 상태별 스타일 - 반제품
+.status-semi {
+  border-left: 6px solid #eab308;
+  background: #fefce8;
+
+  .lot-id {
+    color: #854d0e;
+  }
+}
+
+// 상태별 스타일 - 완제품
+.status-finish {
+  border-left: 6px solid #a855f7;
+  background: #faf5ff;
+
+  .lot-id {
+    color: #6b21a8;
+  }
+}
+
+// 상태별 스타일 - 정상
+.status-normal {
+  border-left: 6px solid #3b82f6;
+
+  .lot-id {
+    color: #1e40af;
+  }
+}
+
+// 상태별 스타일 - 진행중
+.status-wip {
+  border-left: 6px solid #22c55e;
+
+  .lot-id {
+    color: #15803d;
+  }
+}
+
+// 상태별 스타일 - 대기/오류
+.status-hold {
+  border-left: 6px solid #ef4444;
+  background: #fff5f5;
+
+  .lot-id {
+    color: #991b1b;
+  }
+}
+
+// LOT 추적관리 패널
+.WEIS511 {
+  // 트리 패널 스타일
+  .treeClsDept {
+    .x-grid-cell {
+      padding: 4px 8px;
+    }
+  }
+
+  // 탭 패널 스타일
+  .x-tab-bar {
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .x-tab {
+    background: #f3f4f6;
+    border-right: 1px solid #d1d5db;
+
+    &.x-tab-active {
+      background: #fff;
+      border-bottom-color: #fff;
+    }
+
+    .x-tab-text {
+      font-weight: 500;
+      font-size: 13px;
+    }
+  }
+
+  // OrgChart 컨테이너
+  #orgchart {
+    padding: 16px;
+    background: #fff;
+    height: 100%;
+    overflow: auto;
+  }
+
+  // 스플리터
+  .x-splitter {
+    background: linear-gradient(to right, #e5e7eb, #f3f4f6, #e5e7eb);
+  }
+}
+
+// 반응형 스타일
+@media (max-width: 1200px) {
+  .lot-card {
+    min-width: 200px;
+    min-height: 110px;
+    padding: 9px 11px;
+  }
+
+  .lot-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+
+  .lot-number {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  .lot-title {
+    margin-bottom: 5px;
+  }
+
+  .lot-name {
+    font-size: 12px;
+  }
+
+  .lot-code {
+    font-size: 10px;
+  }
+
+  .lot-body {
+    font-size: 10px;
+    margin: 5px 0 2px;
+    gap: 4px;
+  }
+
+  .lot-info-row {
+    padding: 3px 0;
+
+    .lot-label {
+      font-size: 8px;
+      min-width: 45px;
+    }
+
+    .lot-value {
+      font-size: 10px;
+      max-width: 120px;
+
+      &.code {
+        font-size: 9px;
+      }
+
+      &.name {
+        font-size: 10px;
+      }
+
+      &.date {
+        font-size: 9px;
+      }
+
+      &.qty {
+        font-size: 12px;
+      }
+    }
+
+    &.qty-row {
+      padding: 6px 8px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .lot-card {
+    min-width: 180px;
+    min-height: 105px;
+    padding: 8px 10px;
+  }
+
+  .lot-badge {
+    font-size: 8px;
+    padding: 2px 6px;
+  }
+
+  .lot-number {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+
+  .lot-title {
+    margin-bottom: 4px;
+  }
+
+  .lot-name {
+    font-size: 11px;
+  }
+
+  .lot-code {
+    font-size: 9px;
+  }
+
+  .lot-body {
+    font-size: 9px;
+    margin: 4px 0 2px;
+    gap: 3px;
+  }
+
+  .lot-info-row {
+    padding: 2px 0;
+
+    .lot-label {
+      font-size: 7px;
+      min-width: 40px;
+    }
+
+    .lot-value {
+      font-size: 9px;
+      max-width: 100px;
+
+      &.code {
+        font-size: 8px;
+      }
+
+      &.name {
+        font-size: 9px;
+      }
+
+      &.date {
+        font-size: 8px;
+      }
+
+      &.qty {
+        font-size: 11px;
+      }
+    }
+
+    &.qty-row {
+      padding: 4px 6px;
+    }
+  }
+}
+// 트리 행 FLAG_NAME 별 스타일 (원재료, 부재료, 사급자재, 제품, 조립품)
+.row-material-raw {
+  background-color: #e3f2fd !important; // 원재료 - 파란색 배경
+
+  .x-grid-cell {
+    background-color: inherit;
+  }
+}
+
+.row-material-sub {
+  background-color: #f3e5f5 !important; // 부재료 - 보라색 배경
+
+  .x-grid-cell {
+    background-color: inherit;
+  }
+}
+
+.row-material-consigned {
+  background-color: #ffe0b2 !important; // 사급자재 - 주황색 배경
+
+  .x-grid-cell {
+    background-color: inherit;
+  }
+}
+
+.row-material-product {
+  background-color: #e8f5e9 !important; // 제품 - 녹색 배경
+
+  .x-grid-cell {
+    background-color: inherit;
+  }
+}
+
+.row-material-assembly {
+  background-color: #ffebee !important; // 조립품 - 빨간색 배경
+
+  .x-grid-cell {
+    background-color: inherit;
+  }
+}

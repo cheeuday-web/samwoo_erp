@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>삼우전자정밀(주)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <link rel="stylesheet" href="resources/html/style.css?ver=1.1">
+  <script type="text/javascript" src="resources/html/js/common.js?ver=0.4"></script>
+  <script type="text/javascript" src="resources/html/js/AesUtil.js"></script>
+  <script type="text/javascript" src="resources/html/js/aes.js"></script>
+  <script type="text/javascript" src="resources/html/js/pbkdf2.js"></script>
+</head>
+
+<body onload="onLoad()">
+
+  <div class="wrap">
+    <div class="tot_box">
+      <div class="tot_box_sh">
+        <div class="img_box">
+          <img src="resources/html/img/l_img.jpg">
+        </div>
+        <div class="login_box">
+          <div class="logo"><img src="resources/html/img/logotitle.jpg"></div>
+
+          <div class="login">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td colspan="2" class="txt_box">
+                  <input title="아이디" type="text" placeholder="ID" name="userID" id="userID"
+                    onkeydown="moveFocus('userPW')" />
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" class="txt_box">
+                  <input title="비밀번호" type="password" placeholder="PW" name="userPW" id="userPW"
+                    onkeydown="moveFocus('btn_Login')" />
+                </td>
+              </tr>
+              <tr>
+                <td class="check_box">
+                  <input id="login_save" name="" title="Remember ME" type="checkbox" />
+                  <label for="login_save"></label>
+                  <label for="login_save"><span>ID Save</span></label>
+                </td>
+
+              </tr>
+              <tr>
+                <td class="btn_box">
+                  <input type="button" value="로그인" id="btn_Login" onclick="Login()">
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div style="clear:both;"></div>
+      <div style="margin-top:15px;text-align:left; color:#999; width: 100%; font-size:12px; float:RIGHT; "></a></div>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+	<Resource name="jdbc/prod"
+          auth="Container"
+          type="javax.sql.DataSource"
+          driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+          url="jdbc:sqlserver://192.168.0.252\mssqlserver_web;databaseName=iPlusERP_New"
+          username="erpUser"
+          password="erpPasswd"
+          maxTotal="20"
+          maxIdle="10"
+          maxWaitMillis="-1"/>
+     
+     <Resource name="jdbc/test"
+          auth="Container"
+          type="javax.sql.DataSource"
+          driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+          url="jdbc:sqlserver://192.168.0.252\mssqlserver_web;databaseName=iPlusERP_New_260120"
+          username="erpUser"
+          password="erpPasswd"
+          maxTotal="20"
+          maxIdle="10"
+          maxWaitMillis="-1"/>
+               
+	<Resource name="jdbc/local"
+          auth="Container"
+          type="javax.sql.DataSource"
+          driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+          url="jdbc:sqlserver://localhost:50708;databaseName=iPlusERP_SAMWOO"
+          username="erpUser"
+          password="erpPasswd"
+          maxTotal="20"
+          maxIdle="10"
+          maxWaitMillis="-1"/>
+
+    <Environment name="encryptionKey" value="hc0917!" type="java.lang.String" />
+    <Environment name="encryptionFileKey" value="f1soft@611" type="java.lang.String" />
+    <Environment name="encryptionPw" value="ZjFzb2Z0QDY=" type="java.lang.String" />
+</Context>

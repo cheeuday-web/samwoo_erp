@@ -1,0 +1,56 @@
+@include extjs-tab-panel-ui(
+  $ui: 'tabpanelCls_01',
+
+  $ui-tab-inner-border-width: 0,
+  $ui-tab-border-radius: 5px 5px 0 0,
+  // $ui-tab-font-size: 13px,
+  $ui-bar-padding: 12px 5px 0,
+  $ui-bar-background-color: #fff // $ui-tab-background-color: #8b9197,
+  // $ui-tab-background-color-over: lighten($base-color, 15%),
+  // $ui-tab-background-color-active: $base-color,
+  // $ui-tab-background-opacity: 1px,
+  // $ui-tab-padding: 5px,
+  // $ui-tab-color: #fff,
+  // $ui-tab-color-over: #fff,
+  // $ui-tab-color-active: #fff,
+  // $ui-tab-inner-border-width: 0,
+  // $ui-tab-border-radius: 5px 5px 0 0,
+  // $ui-tab-border-color: #8b9197,
+  // $ui-tab-border-color-over: lighten($base-color, 15%),
+  // $ui-tab-border-color-active: $base-color,
+  // $ui-bar-padding: 12px 0 0 0,
+  // $ui-bar-background-color: #fff
+);
+
+.x-tab-bar-tabpanelCls_01-horizontal .x-tab-bar-strip {
+  border-bottom: 1px solid #d0d0d0;
+}
+
+@include extjs-tab-panel-ui(
+  $ui: 'tabpanelCls_02',
+  $ui-tab-background-color: #f5f5f5,
+  $ui-tab-background-color-over: #f5f5f5,
+  $ui-tab-background-opacity-over: 1px,
+  $ui-tab-background-color-active: $base-color,
+  $ui-tab-inner-border-width: 0,
+  $ui-tab-color: #000,
+  // $ui-tab-color-over: #000,
+  $ui-tab-color-active: #fff,
+  $ui-tab-font-weight-focus-active: bold,
+  $ui-tab-font-weight-active: bold,
+  $ui-tab-border-width: 1px,
+  $ui-tab-border-radius: 5px 5px 0 0,
+  $ui-tab-border-color: #f5f5f5,
+  $ui-tab-border-color-over: #f5f5f5,
+  $ui-tab-border-color-active: $base-color,
+  $ui-bar-padding: 5px 5px 0 5px,
+  $ui-tab-glyph-opacity: 1px
+);
+
+.x-title-text-tabpanelCls_02 {
+  color: $base-color;
+  font-size: 12px;
+  font-weight: bold;
+  font-family: $font-family;
+  line-height: 16px;
+}

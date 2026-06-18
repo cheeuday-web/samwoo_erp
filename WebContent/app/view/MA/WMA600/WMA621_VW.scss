@@ -1,0 +1,263 @@
+//재고현황 창고 draw start
+// .label {
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   font-size: 12px;
+//   color: white;
+//   float: left;
+//   background-color: rgba(0, 0, 0, 0.5);
+//   padding: 2px;
+//   border-radius: 4px;
+// }
+#iframe-goes-in-here {
+  position: absolute;
+  width: 100%;
+  height: 200px;
+  left: 50px;
+  top: 50px;
+}
+#iframe-goes-in-here iframe {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.drawShow {
+  width: 100%;
+  display: inline-block;
+  height: 100%;
+}
+.drawShow2 {
+  width: 100%;
+  display: inline-block;
+  height: 100%;
+}
+
+#my-gui-container {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+
+// .tooltip {
+//   position: absolute;
+//   top: -20px;
+//   left: 20px;
+//   font-size: 12px;
+//   color: white;
+//   background-color: rgba(0, 0, 0, 0.5);
+//   padding: 2px;
+//   border-radius: 4px;
+//   display: none;
+// }
+
+.drawPanel {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.drawPanel2 {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.drawPanel3 {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+.drawShow {
+  display: flex;
+  flex-wrap: wrap;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.simple-source2 {
+  text-align: center;
+  color: #000;
+  line-height: 50%;
+  user-select: none;
+  position: relative;
+  cursor: move;
+  border-width: 5px;
+}
+.simple-source2 span {
+  color: red;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.simple-source3 {
+  text-align: center;
+  color: #000;
+  position: relative;
+  user-select: none;
+  cursor: move;
+}
+
+.simple-source3 span {
+  color: red;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.rectangle2 {
+  width: 50px;
+  height: 100px;
+  font-size: 10px;
+  float: left;
+  border: 1px solid black;
+  cursor: move;
+}
+
+.rectangle3 {
+  width: 20px;
+  height: 40px;
+  font-size: 10px;
+  float: none;
+  border: 1px solid black;
+  cursor: move;
+}
+.rectangle4 {
+  width: 50px;
+  height: 100px;
+  font-size: 10px;
+  float: left;
+  border: 1px solid black;
+  cursor: move;
+}
+.rectangle5 {
+  width: 20px;
+  height: 40px;
+  font-size: 10px;
+  float: none;
+  border: 1px solid black;
+  cursor: move;
+}
+
+.simple-source4 {
+  text-align: center;
+  color: #000;
+  line-height: 50%;
+  user-select: none;
+  position: relative;
+  cursor: move;
+  border-width: 5px;
+}
+.simple-source4 span {
+  color: red;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.simple-source5 span {
+  color: red;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.simple-source5 {
+  text-align: center;
+  color: #000;
+  position: relative;
+  user-select: none;
+  cursor: move;
+}
+
+.simple-source6 span {
+  color: red;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.simple-source6 {
+  text-align: center;
+  color: #000;
+  position: relative;
+  user-select: none;
+  cursor: move;
+}
+
+.highlight {
+  background: red;
+}
+
+.colorsample {
+  width: 45px;
+  height: 20px;
+  float: left;
+  border: 1px solid black;
+  padding: 1px 2px;
+}
+
+.line01_container {
+  position: absolute;
+  margin-top: 2%;
+}
+
+.line01 {
+  height: 12px;
+  width: 4px;
+  background-color: #fae19a;
+  border: 1px solid #6a85c3;
+  display: inline-block;
+  float: left;
+  margin-right: 2px; /* Adjust this value to set the gap between items */
+}
+.rectangle-clicked {
+  background-color: red;
+}
+
+.simple-source {
+  text-align: center;
+  color: #000;
+  line-height: 50%;
+  user-select: none;
+  position: absolute;
+  cursor: move;
+  left: 50%;
+}
+.rectangle {
+  width: 40px;
+  height: 40px;
+  font-size: 10px;
+  float: left;
+  line-height: 20px;
+  text-align: center;
+  display: inline-block;
+  border: 1px solid black !important;
+  cursor: move;
+  top: 30%;
+  left: 40%;
+  flex-wrap: wrap; /* 내용물이 넘칠 경우 줄바꿈 처리 */
+  justify-content: center; /* 안쪽 사각형들을 수평 중앙 정렬 */
+  align-items: center; /* 안쪽 사각형들을 수직 중앙 정렬 */
+}
+
+//재고현황 창고 draw end

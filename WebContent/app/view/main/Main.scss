@@ -1,0 +1,611 @@
+@include extjs-button-small-ui(
+  $ui: 'btnCls_other2',
+  $background-color: #fff,
+  $background-color-over: #fafafa,
+  $background-color-pressed: #f0f0f0,
+  $border-color: $base-color,
+  $border-width: 1px 1px 2px 1px,
+  $font-weight: bold,
+  $color: $base-color,
+  $glyph-color: $base-color,
+  $glyph-opacity: 1px
+);
+
+@include extjs-button-medium-ui(
+  $ui: 'btnCls_other2',
+  $background-color: #fff,
+  $background-color-over: #fafafa,
+  $background-color-pressed: #f0f0f0,
+  $border-color: $base-color,
+  $border-width: 1px 1px 2px 1px,
+  $font-weight: bold,
+  $color: $base-color,
+  $glyph-color: $base-color,
+  $glyph-opacity: 1px
+);
+
+@include extjs-button-small-ui(
+  $ui: 'btnCls_other3',
+  $background-color: #f5f6f8,
+  $background-color-over: #fafafa,
+  $background-color-pressed: #f0f0f0,
+  $border-color: #f5f6f8,
+  $color: #666666,
+  $glyph-color: #666666,
+  $font-weight: bold
+);
+
+@include extjs-button-small-ui(
+  $ui: 'btnCls_other4',
+  $background-color: #e7e7e7,
+  $background-color-over: #e7e7e7,
+  $background-color-pressed: #e7e7e7,
+  $border-color: #000,
+  $color: #000
+);
+
+@include extjs-button-small-ui(
+  $ui: 'btnCls_other5',
+  $background-color: #e7e7e7,
+  $background-color-over: #e7e7e7,
+  $background-color-pressed: #e7e7e7,
+  $border-color: #e7e7e7,
+  $color: $font-color,
+  $color-focus: $base-color,
+  $color-pressed: $base-color,
+  $glyph-color: $font-color,
+  $glyph-opacity: 1px
+);
+
+@include extjs-button-small-ui(
+  $ui: 'btnCls_other6',
+  $background-color: #fff,
+  $background-color-over: #fafafa,
+  $background-color-pressed: #f0f0f0,
+  $border-color: green,
+  $border-width: 1px 1px 2px 1px,
+  $font-weight: bold,
+  $color: green,
+  $glyph-color: green,
+  $glyph-opacity: 1px
+);
+
+@include extjs-button-medium-ui(
+  $ui: 'btnCls_other6',
+  $background-color: #fff,
+  $background-color-over: #fafafa,
+  $background-color-pressed: #f0f0f0,
+  $border-color: green,
+  $border-width: 1px 1px 2px 1px,
+  $font-weight: bold,
+  $color: green,
+  $glyph-color: green,
+  $glyph-opacity: 1px
+);
+
+@include extjs-panel-ui(
+    $ui: 'panelCls_01',
+    $ui-border-color: #466e5f,
+    $ui-header-font-size: 14px,
+    $ui-header-border-color: #466e5f,
+    $ui-header-background-color: #466e5f,
+    $ui-header-color: #fff,
+    $ui-header-glyph-color: #fff,
+    $ui-header-padding: 5px,
+    $ui-tool-glyph-color: #fff
+  )
+  .x-panel-header-title-panelCls_05 > .x-title-text-panelCls_05 {
+  font-size: 14px;
+}
+.setUserImage {
+  border-radius: 50%;
+}
+
+.x-panel-header-title-light {
+  color: $base-color;
+}
+
+.x-panel-header-title-light > .x-title-icon-wrap-light > .x-title-icon-light {
+  color: $base-color;
+}
+
+.x-grid-header-ct {
+  border-top: 2px solid $base-color !important;
+}
+
+.x-group-sub-header {
+  border-top: 1px solid #cfcfcf !important;
+}
+
+.x-grid-row-summary .x-grid-cell {
+  // background-color: lighten(#ED1C24, 40%) !important;
+  background-color: lighten($base-color, 60%) !important;
+  // border-bottom: 2px solid $base-color !important;
+}
+
+.x-grid-row-summary .x-grid-cell-inner {
+  font-weight: bold;
+}
+
+.x-column-header {
+  background-color: #f9f9f9;
+  // border-top:1px solid $base-color !important;
+  // color: $font-color;
+}
+
+.editColumnCls .x-column-header-inner {
+  border-bottom: 3px solid $base-color;
+}
+
+.x-column-header-over {
+  background-color: #f9f9f9;
+}
+
+// 그리드 컬럼 헤더 가운데 정렬
+.x-column-header-text {
+  text-align: center;
+}
+
+.x-grid-item {
+  color: $font-color;
+}
+
+.x-grid-td svg {
+  vertical-align: bottom;
+}
+
+// 그리드 rownumberer center 정렬
+.x-grid-cell-inner-row-numberer {
+  text-align: center !important;
+}
+
+.x-column-header-align-right .x-column-header-text {
+  margin: 0;
+}
+
+.x-grid-filters-filtered-column {
+  font-style: italic;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.fieldReadOnlyCls .x-form-field {
+  background-color: #eee;
+}
+
+.fieldReadOnlyCls .fieldLabelCls {
+  background-color: #eee;
+  color: $base-color;
+  font-weight: bold;
+}
+
+.fieldLabelCls {
+  color: $base-color;
+  font-weight: bold;
+}
+
+// .fieldDirtyCls01 .x-form-trigger-wrap-default {
+//   // border-bottom: 2px solid #45C046
+//   border-bottom: 2px solid $base-color;
+// }
+
+.devsite-breadcrumb-item {
+  padding-inline-start: 0;
+  margin: 0;
+}
+
+.devsite-breadcrumb-item li {
+  display: inline-block;
+  padding-right: 15px;
+  padding-left: 5px;
+  // font-size: 12px;
+  color: #666;
+  background: url(../resources/images/icon_deps.png) no-repeat right 5px bottom
+    4px;
+}
+
+.devsite-breadcrumb-item :last-child {
+  // font-size: 12px;
+  color: $font-color;
+  background: none;
+  font-weight: 600;
+}
+
+.docuLink_css {
+  cursor: pointer;
+}
+
+.docuLink_css:hover {
+  text-decoration: underline;
+  color: $base-color;
+}
+
+.boldText {
+  font-weight: bold;
+}
+
+.textChangeColor_red {
+  color: red;
+  // font-weight: bold;
+}
+
+.x-action-col-icon {
+  color: $base-color;
+}
+
+.backgroudChange {
+  background-color: #eee;
+}
+
+.backgroudChange-eee {
+  background-color: #f0f0c8;
+}
+
+.x-grid-item-over .backgroudChange-eee {
+  background-color: lighten($base-color, 50%);
+}
+
+.x-grid-item-selected .backgroudChange-eee {
+  background-color: lighten($base-color, 45%);
+}
+
+.backgroudChange-red {
+  background-color: red;
+}
+
+.backgroudChange-orange {
+  background-color: orange;
+}
+
+.backgroudChange-red > :not(.x-grid-cell-first) {
+  color: #fff;
+}
+
+// .x-grid-item-over .backgroudChange-red > :not(.x-grid-cell-first) {
+//   background-color: lighten($base-color, 60%);
+//   color: #000 !important;
+// }
+
+// .x-grid-item-selected .backgroudChange-red > :not(.x-grid-cell-first) {
+//   background-color: lighten($base-color, 55%);
+//   color: #000 !important;
+// }
+
+.textChange-red {
+  color: red;
+  font-weight: bold;
+}
+
+.x-btn-icon-el-default-small.x-btn-glyph {
+  opacity: 1;
+}
+
+.x-fieldset {
+  display: block;
+  overflow: visible !important;
+  position: static;
+}
+
+.x-fieldset-default {
+  background-color: #f5f6f8;
+  border: 1px solid #d5dce2;
+}
+
+.x-fieldset-header-default > .x-fieldset-header-text {
+  // color: $font-color;
+  // font-size: $font-size;
+  font-weight: bold;
+  position: static;
+}
+
+.x-fieldset-header-tool-default > .x-tool-img {
+  background-color: unset;
+}
+
+.x-selectable,
+.x-selectable * {
+  -moz-user-select: text !important;
+  -khtml-user-select: text !important;
+}
+
+.fr-box.fr-basic .fr-element {
+  line-height: 1.4;
+  color: #000;
+}
+
+.editorCls {
+  // color: #414141;
+  // line-height: 1;
+  font-size: 14px;
+  font-family:
+    Malgun Gothic,
+    'Apple SD Gothic Neo',
+    sans-serif;
+  white-space: pre-wrap !important;
+  white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+  white-space: -pre-wrap; /* Opera 4-6 */
+  white-space: -o-pre-wrap; /* Opera 7 */
+  word-wrap: break-word;
+}
+
+.multilineGridCls .x-grid-cell-inner {
+  white-space: pre-wrap !important;
+  white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+  white-space: -pre-wrap; /* Opera 4-6 */
+  white-space: -o-pre-wrap; /* Opera 7 */
+  word-wrap: break-word;
+  line-height: 18px;
+}
+
+.eastPanelUser {
+  padding: 0 0 0 10px;
+  border-bottom: 2px solid $base-color;
+  background-color: #fff;
+}
+
+.cpArrowCls {
+  color: $base-color;
+}
+
+.fontImpotantCls {
+  color: $base-color;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.x-action-col-icon.fa-thumbtack.gray:before {
+  color: #d0d0d0;
+}
+
+.x-action-col-icon.fa-thumbtack.black:before {
+  color: $base-color;
+}
+
+.x-tree-icon {
+  color: lighten($base-color, 30%);
+}
+
+// 즐겨찾기 관계 아이콘 퇴사직원
+.relationIconCls_01 .x-tree-icon {
+  color: #f44336 !important;
+}
+
+.treeClsDept.x-tree-arrows .x-grid-tree-node-expanded .x-tree-expander {
+  color: lighten($base-color, 30%) !important;
+}
+
+.treeClsDept.x-tree-arrows .x-tree-expander {
+  color: lighten($base-color, 30%) !important;
+}
+
+.eastPanelCal {
+  background-color: $base-color;
+  color: #fff;
+  font-weight: bold;
+  // font-size: 11px;
+}
+
+.eastPanelCal2 {
+  background-color: #d5d5d5;
+  color: #fff;
+  font-weight: bold;
+  // font-size: 11px;
+}
+
+.eastPanelCal .x-autocontainer-innerCt {
+  vertical-align: middle;
+}
+
+.eastPanelCal2 .x-autocontainer-innerCt {
+  vertical-align: middle;
+}
+
+.calendarCls01_01 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #f44336;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls01_02 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #3f51b5;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls01_03 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #4caf50;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls01_04 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #ff9800;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls02_01 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #f44336;
+  font-weight: bold;
+  color: #fff;
+  font-family: $font-family;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls02_02 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #3f51b5;
+  font-weight: bold;
+  color: #fff;
+  font-family: $font-family;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls02_03 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  font-weight: bold;
+  color: #fff;
+  font-family: $font-family;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls02_04 {
+  width: 17px;
+  border-radius: 50%;
+  background-color: #ff9800;
+  font-weight: bold;
+  color: #fff;
+  font-family: $font-family;
+  display: inline-block;
+  text-align: center;
+}
+
+.calendarCls03_SCH00 {
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #32404e;
+  margin-left: -2px;
+  padding: 0 1px;
+}
+
+.calendarCls03_SCH01 {
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #f44336;
+}
+
+.calendarCls03_SCH02 {
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.calendarCls03_SCH03 {
+  background-color: #f6f6f6;
+  font-weight: bold;
+  color: #4caf50;
+}
+
+// 수입검사등록 샘플검사결과 합격 강조 (isPress false / isPress ture)
+.x-segmented-button-item-horizontal.x-segmented-button-first.sample_btn_good {
+  background-color: #ffffff;
+  // border: 1px solid #007dfd;
+}
+.x-segmented-button-item-horizontal.x-segmented-button-first.sample_btn_good
+  span {
+  color: #007dfd;
+  font-weight: bold;
+}
+
+.x-btn.x-btn-menu-active,
+.x-btn.x-btn-pressed.sample_btn_good {
+  background-color: #007dfd;
+}
+.x-btn.x-btn-menu-active,
+.x-btn.x-btn-pressed.sample_btn_good span {
+  color: #ffffff;
+}
+
+.x-btn-over.sample_btn_good {
+  background-color: #007dfd;
+}
+.x-btn-over.sample_btn_good span {
+  color: #ffffff;
+}
+
+// 수입검사등록 샘플검사결과 불합격 강조 (isPress false / isPress ture)
+.x-segmented-button-item-horizontal.x-segmented-button-last.sample_btn_bad {
+  background-color: #ffffff;
+  // border: 1px solid #fd4d00;
+}
+.x-segmented-button-item-horizontal.x-segmented-button-last.sample_btn_bad
+  span {
+  color: #fd4d00;
+  font-weight: bold;
+}
+
+.x-btn.x-btn-menu-active,
+.x-btn.x-btn-pressed.sample_btn_bad {
+  background-color: #fd4d00;
+}
+.x-btn.x-btn-menu-active,
+.x-btn.x-btn-pressed.sample_btn_bad span {
+  color: #ffffff;
+}
+
+.x-btn-over.sample_btn_bad {
+  background-color: #fd4d00;
+}
+.x-btn-over.sample_btn_bad span {
+  color: #ffffff;
+}
+
+.ChangeCls {
+  background-color: #ffe699;
+}
+
+.selectColumnCls {
+  background-color: #e9f0f7 !important;
+  font-weight: bold;
+}
+
+// .x-grid-item-over .selectColumnCls {
+//   background-color: #e1e9f3 !important;
+// }
+
+.x-grid-item-selected .selectColumnCls {
+  background-color: #e9f0f7 !important;
+}
+
+// 상세조건 text bold 처리
+.bold-button-text .x-btn-inner {
+  font-weight: bold;
+}
+
+.boxingBackground {
+  background-color: #e6fdbc !important;
+}
+
+.x-grid-hd-checker-on .x-column-header-checkbox:after,
+.x-grid-checkcolumn-checked:after {
+  background-position: 15px -15px !important;
+}
+
+.row-selected:not(.ChangeCls) .x-grid-cell {
+  background-color: #e9f0f7; /* 원하는 색상으로 변경 */
+  color: #000; /* 텍스트 색상 변경 */
+}
+
+.x-grid-cell-selected {
+  background-color: #c0d1e5 !important;
+  color: #000 !important; /* 텍스트 색상 변경 */
+  font-weight: bold !important;
+}
+
+.fr-box.fr-basic .fr-element {
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+}

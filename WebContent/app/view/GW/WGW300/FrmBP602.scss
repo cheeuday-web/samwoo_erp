@@ -1,0 +1,83 @@
+.btnCls4_001{
+	width:150px;
+	height:120px;
+	border:1px solid $base-color !important;	
+	background:url(./images/board_img001.png) no-repeat center 26px !important;
+}
+
+.btnCls4_002{
+	width:150px;
+	height:120px;
+	border:1px solid #03CF5D !important;	
+	background:url(./images/board_img002.png) no-repeat center 26px !important;
+}
+
+.btnCls4_003{
+	width:150px;
+	height:120px;
+	border:1px solid #e7e7e7 !important;	
+	background:url(./images/board_img003.png) no-repeat center 26px !important;
+}
+
+.btnCls4_001_select{
+	width:150px;
+	height:120px;
+	border:3px solid $base-color !important;	
+	background:url(./images/board_img001.png) no-repeat center 26px !important;
+}
+
+.btnCls4_002_select{
+	width:150px;
+	height:120px;
+	border:3px solid #03CF5D !important;	
+	background:url(./images/board_img002.png) no-repeat center 26px !important;
+}
+
+.btnCls4_003_select{
+	width:150px;
+	height:120px;
+	border:3px solid #e7e7e7 !important;	
+	background:url(./images/board_img003.png) no-repeat center 26px !important;
+}
+
+.btnCls4_001:hover{
+	width:150px;
+	height:120px;
+	border:3px solid $base-color !important;	
+	background:url(./images/board_img001.png) no-repeat center 26px !important;
+}
+
+.btnCls4_002:hover{
+	width:150px;
+	height:120px;
+	border:3px solid #03CF5D !important;	
+	background:url(./images/board_img002.png) no-repeat center 26px !important;
+}
+
+.btnCls4_003:hover{
+	width:150px;
+	height:120px;
+	border:3px solid #e7e7e7 !important;	
+	background:url(./images/board_img003.png) no-repeat center 26px !important;
+}
+
+.btnCls4_001 .x-btn-inner.x-btn-inner-default-large {
+	padding:61px 15px 0 15px;
+	font-size:16px;
+	text-align:center;
+	color: $base-color !important;	
+}
+
+.btnCls4_002 .x-btn-inner.x-btn-inner-default-large {
+	padding:61px 15px 0 15px;
+	font-size:16px;
+	text-align:center;
+	color: #03CF5D !important;	
+}
+
+.btnCls4_003 .x-btn-inner.x-btn-inner-default-large {
+	padding:61px 15px 0 15px;
+	font-size:16px;
+	text-align:center;
+	color: #c7c7c7 !important;	
+}

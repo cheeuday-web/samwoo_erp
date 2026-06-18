@@ -1,0 +1,60 @@
+$enable-font-awesome: dynamic(true);
+
+$base-color: dynamic(#0e4e9c);
+// $base-color: dynamic(lighten(#002C8F, 30%));
+// $base-color: darken(#E10F1B, 15%);
+$point-color: $base-color;
+$font-color: #000;
+$font-family:
+  'Font Awesome 5 Free',
+  'WonSymbolOnly',
+  'Pretendard GOV Variable',
+  'Pretendard GOV',
+  -apple-system,
+  BlinkMacSystemFont,
+  system-ui,
+  Roboto,
+  'Helvetica Neue',
+  'Segoe UI',
+  'Apple SD Gothic Neo',
+  'Noto Sans KR',
+  'Malgun Gothic',
+  'Apple Color Emoji',
+  'Segoe UI Emoji',
+  'Segoe UI Symbol',
+  sans-serif;
+// $font-family: 'Font Awesome 5 Free', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', helvetica,
+//   'Apple SD Gothic Neo', sans-serif;
+$font-size: 12.5px;
+
+// $panel-header-color: $font-color;
+//$panel-header-background-color: #fff;
+$panel-header-font-weight: bold;
+$panel-header-font-size: $font-size;
+// $panel-header-font-family: -apple-system,BlinkMacSystemFont,GmarketSansMedium,"Malgun Gothic","맑은 고딕",helvetica,"Apple SD Gothic Neo",sans-serif;
+$panel-header-padding: 6px;
+
+$window-header-background-color: $base-color;
+$window-header-color: #fff;
+
+$tab-margin: 0 0 0 2px;
+// $tab-font-weight: 700;
+// $tab-font-family: -apple-system,BlinkMacSystemFont,GmarketSansMedium,"Malgun Gothic","맑은 고딕",helvetica,"Apple SD Gothic Neo",sans-serif;
+
+$form-label-font-color: $font-color;
+$form-label-font-weight: bold;
+// $form-label-font-family: -apple-system,BlinkMacSystemFont,GmarketSansMedium,'돋움',Dotum,"Malgun Gothic","맑은 고딕",helvetica,"Apple SD Gothic Neo",sans-serif;
+
+// $grid-column-header-font-family: -apple-system,BlinkMacSystemFont,'돋움',Dotum,"Malgun Gothic","맑은 고딕",helvetica,"Apple SD Gothic Neo",sans-serif;
+// $grid-column-header-font-size: $font-size;
+$grid-column-header-font-weight: bold;
+$grid-row-cell-focus-border-width: 0px;
+
+$menu-item-icon-vertical-offset: 2px;
+$form-textarea-line-height: 18px;
+
+// $button-small-font-weight: bold;
+
+$form-display-field-font-size: 12px;
+
+// $grid-checkcolumn-disabled-opacity: 0.5px;

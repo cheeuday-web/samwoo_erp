@@ -1,0 +1,14 @@
+# Windows 개발환경 - CRLF 자동 변환
+* text=auto eol=crlf
+
+# 바이너리 파일 - 변환 없음
+*.jar binary
+*.class binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.xlsx binary
+*.pdf binary
+*.zip binary

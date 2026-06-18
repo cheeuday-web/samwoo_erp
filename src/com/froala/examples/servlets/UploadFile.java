@@ -1,0 +1,63 @@
+package com.froala.examples.servlets;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.froala.editor.File;
+import com.froala.editor.file.FileOptions;
+import com.google.gson.Gson;
+
+/**
+ * Servlet implementation class UploadFile
+ */
+@WebServlet("/com/froala/examples/servlets/UploadFile")
+@MultipartConfig
+public class UploadFile extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * @see HttpServlet#HttpServlet()
+	 */
+	public UploadFile() {
+		super();
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		// web.xml 정의
+		ServletContext sc = this.getServletContext();
+		String fileRoute = sc.getInitParameter("fileRoute") + "froalaFile\\";
+
+		// No validation.
+		FileOptions options = new FileOptions();
+		options.setValidation(null);
+
+		Map<Object, Object> responseData;
+		try {
+			responseData = File.upload(request, fileRoute, options);
+		} catch (Exception e) {
+			e.printStackTrace();
+			responseData = new HashMap<Object, Object>();
+			responseData.put("error", e.toString());
+		}
+		String jsonResponseData = new Gson().toJson(responseData);
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		response.getWriter().write(jsonResponseData);
+	}
+}

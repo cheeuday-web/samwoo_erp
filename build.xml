@@ -1,0 +1,40 @@
+﻿<?xml version="1.0"?>
+
+<project name="iPlusERP" basedir="." default="build">
+	<property name="deploy.dir" value="./WebContent/WEB-INF/classes"/>
+	<property name="build.dir" value="./build"/>
+	<property name="src.dir" value="./src"/>
+	
+	<path id="project.classpath">
+		<fileset dir="./WebContent/WEB-INF/lib" includes="*.jar" />
+	</path>
+	
+	<target name="init">
+        <delete dir="${deploy.dir}" />
+        <delete dir="${build.dir}" />
+	</target>
+	
+	<!-- 시간비교용 offset 으로 현재시간 대비 비교 (분) EX:offset="-60" (현재 대비 60분 이전 자료 복사) 1440-->
+	<tstamp>
+	  <format property="TIMESTAMP1" pattern="MM/dd/yyyy hh:mm aaa" locale="en,US" offset="-3000" unit="minute" />
+	</tstamp>
+	
+	<target name="local.copy" depends="init">
+        <mkdir dir="${build.dir}"/>
+		<copy todir="${build.dir}" overwrite="false">
+            <fileset dir="${src.dir}" >
+				<include name="**/*.**" /> 
+				<date datetime="${TIMESTAMP1}" when= "after" />
+            </fileset>
+        </copy>
+	</target>
+
+	<target name="build" depends="local.copy">
+        <mkdir dir="${deploy.dir}"/>
+		
+		<javac sourcepath="${src.dir}" srcdir="${build.dir}" destdir="${deploy.dir}" debug="true" 
+			   optimize="false" deprecation="false" failonerror="true" encoding="UTF-8" source="1.8" depend="true">
+			<classpath refid="project.classpath" />
+		</javac>
+	</target>
+</project>

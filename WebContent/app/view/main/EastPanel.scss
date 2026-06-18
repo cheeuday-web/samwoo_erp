@@ -1,0 +1,37 @@
+@include extjs-panel-ui(
+  $ui: 'panelCls_08',
+  $ui-header-color: #fff,
+  // $ui-header-background-color: lighten($base-color, 50%),
+  $ui-header-background-color: $base-color,
+  $ui-header-border-width: 0,
+  $ui-header-border-color: #fff,
+  // $ui-header-font-size: 13px,
+  $ui-border-width: 0,
+  $ui-border-color: #fff
+);
+
+@include extjs-button-small-ui(
+  $ui: 'btnCls_other14',
+  $background-color: $base-color,
+  $color: #fff,
+  $border-width: 1px,
+  $border-color: $base-color,
+  $padding: 3px 13px 3px 3px,
+  $glyph-color: #fff,
+  $glyph-opacity: 1px,
+  $glyph-font-size: 30px
+);
+
+.txt_line {
+  width: 350px;
+  padding: 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: $font-family;
+}
+
+.txt_line span {
+  color: $base-color;
+  font-weight: bold;
+}

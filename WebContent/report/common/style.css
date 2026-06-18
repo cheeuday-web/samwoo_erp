@@ -1,0 +1,144 @@
+@charset "euc-kr";
+/* CSS Document */
+
+*,
+html,body,div,dl,dt,dd,ul,ol,li,
+h1,h2,h3,h4,h5,h6,
+pre,form,label,fieldset,input,
+p,blockquote,th,td 
+{
+  margin: 0;
+  padding: 0;
+  font: 13px ¸¼Àº °íµñ,Malgun Gothic,µ¸¿ò,dotum,"roboto";
+}
+ul li {list-style:none;}
+a {
+  text-decoration: none;
+}
+.wrap {width:93%; min-width:927px; margin:0 auto; padding:30px 10px 20px 10px; border:1px solid #999;}
+.wrap02 {width:93%; min-width:1200px; margin:0 auto; padding:30px 10px 10px 10px; border:1px solid #999;}
+.tb_border_st02 .bd_r_none {border-right:none;}
+.txt_center {text-align:center;}
+.txt_left {text-align:left;}
+.txt_right {text-align:right;}
+.pd_10 {padding:10px;}
+.mg_t30 {margin-top:30px;}
+.mg_bt10 {margin-bottom:10px;}
+.mg_l10 {margin-left:10px;}
+.mg_t-10 {margin-top:-11px;}
+.mg_l-10 {margin-left:-10px;}
+.pd_t110 {padding-top:110px;}
+.pd_l10 {padding-left:10px;}
+.pd_r10 {padding-right:10px;}
+.fl_r {float:right;}
+.fl_l {float:left;}
+.flex {display: -webkit-flex; display: flex;}
+.hight_50 {height:50px;}
+.board_hd_bg {background:#EFEFEF;}
+.board_hd_bg01 {background:#eef1f6;}
+.btn {margin:10px 0 10px 30px;}
+.btn button {background:#333; border:1px solid #000; color:#FFF; font-size:15px; padding:5px 10px;}
+.btn a:hover button {background:#999; border:1px solid #666; color:#FFF; font-size:15px; padding:5px 10px;}
+.tit {text-align:center; padding:0 0 30px 0; font-size:23px;}
+.tit font {border-bottom:2px solid #999; font-size:23px;}
+.header {/*border-top:2px solid #999;*/ border-bottom:2px solid #999; padding:10px 10px 0 10px;}
+.header01 {float:left;}
+.header02 {float:right;}
+.tb_border_st {border-top:1px solid #999; border-left:1px solid #999; text-align:center;}
+.tb_border_st th {border-right:1px solid #999; border-bottom:1px solid #999; font-size:13px; height:40px; font-size:15px;}
+.tb_border_st td {border-right:1px solid #999; border-bottom:1px solid #999; font-size:13px; height:40px; font-size:15px; font-weight:bold;}
+.tb_border_st02 {border-top:1px solid #999; border-left:1px solid #999; text-align:center;}
+.tb_border_st02 th {border-right:1px solid #999; border-bottom:1px solid #999; font-size:13px; height:40px;}
+.tb_border_st02 td {border-right:1px solid #999; border-bottom:1px solid #999; font-size:13px; height:25px;}
+.tb_border {border-top:1px solid #999; border-left:1px solid #999; text-align:center;}
+.tb_border td {border-right:1px solid #999; border-bottom:1px solid #999; width:50px; font-size:11px;}
+.tb_border th {border-right:1px solid #999; border-bottom:1px solid #999; width:20px; font-weight:bold; font-size:11px;}
+.td_noborder td {padding-bottom:10px;}
+.td_noborder th {padding:0 30px 10px 0; text-align:left;}
+.content_tit {padding:20px 10px 10px 10px; font-size:25px; border-bottom:1px solid #999; text-align:center;}
+.content_body {padding:10px; min-height:750px;}
+.content_board {min-height:750px;}
+.content_body02 {min-height:345px;}
+.border_box {border:1px solid #999; min-height:100px; padding:10px;}
+.board_tit {background:#EFEFEF; padding:10px; border-bottom:1px solid #999; }
+.content_board ul li {padding:10px; border-bottom:1px dashed #999;}
+.board01 {width:8%; display:inline-block; vertical-align:top;}
+.board02 {width:63%; display:inline-block; vertical-align:top;}
+.board03 {width:10%; display:inline-block; text-align:center; vertical-align:top;}
+.board04 {width:10%; display:inline-block; text-align:center; vertical-align:top;}
+.board05 {width:6%; display:inline-block; text-align:center; vertical-align:top;}
+.file {border-bottom:2px solid #999;}
+.file_tit {padding:10px; border-bottom:1px solid #999;}
+.file_tit01 {width:70%; display:inline-block;}
+.file_tit02 {width:20%; display:inline-block; text-align:center;}
+.file_tit03 {display:inline-block; text-align:center;}
+.file ul {padding:10px; height:130px;}
+.footer {text-align:center; padding-top:10px;}
+
+.modal {
+    display: none;  /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+   font: 13px ¸¼Àº °íµñ,Malgun Gothic,µ¸¿ò,dotum,"roboto";
+}
+
+/* Modal Content */
+.modal-content {
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    width: 450px; /* Could be more or less, depending on screen size */
+}
+
+/* The Modal (background) */
+.modal-header {
+    width: 100%;
+    background-color: #333;
+    color: white;
+   padding:10px;
+   font-size:15px;
+   box-sizing:border-box;
+}
+
+/* Modal Body */
+.modal-body {
+    padding:10px;   
+    background-color: #fefefe;
+   height:200px;
+}
+.modal-body01 {
+   margin-bottom:10px;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 2px 16px;
+    background-color: #5cb85c;
+    color: white;
+}
+
+/* The Close Button */
+.close {
+    color: #fff;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+   padding-right:10px;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal_btn {background:#E6E6E6; padding:5px;}
+.modal_btn button {background:#333; border:1px solid #000; color:#FFF; font-size:15px; padding:5px 10px;}
+.modal_btn a:hover button {background:#999; border:1px solid #666; color:#FFF; font-size:15px; padding:5px 10px;}

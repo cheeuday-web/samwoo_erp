@@ -1,0 +1,392 @@
+Ext.define('iPlusERP.view.WEIS510.WEIS511Controller', {
+  extend: 'Ext.app.ViewController',
+  alias: 'controller.WEIS511',
+
+  init: function () {
+    console.log('WEIS511 Controller initialized');
+  },
+
+  /**
+   * 좌측 Tree 선택 변경 이벤트 - orgchart 렌더링
+   */
+  onTreeSelectionChange: function (selModel, selected) {
+    var me = this,
+      view = me.getView(),
+      orgChartPanel = view.lookup('orgChartPanel'),
+      store = view.getViewModel().getStore('lotTraceStore');
+
+    console.log('onTreeSelectionChange called, selected:', selected);
+
+    if (selected && selected.length > 0) {
+      var selectedNode = selected[0];
+      console.log('Selected node:', selectedNode);
+
+      // OrgChart 렌더링
+      if (orgChartPanel) {
+        me.drawOrgChart(store, selectedNode);
+      } else {
+        console.error('orgChartPanel을 찾을 수 없습니다.');
+      }
+    }
+  },
+
+  /**
+   * 노드와 그 부모들을 모두 확장
+   */
+  expandNodePath: function (node) {
+    var path = [];
+    var current = node;
+
+    // 루트까지 경로 수집
+    while (current && !current.isRoot()) {
+      path.unshift(current);
+      current = current.parentNode;
+    }
+
+    // 경로의 모든 노드 확장
+    Ext.Array.each(path, function (n) {
+      if (n.parentNode) {
+        n.parentNode.expand();
+      }
+    });
+  },
+
+  /**
+   * Tree 툴팁 렌더러
+   */
+  onTreeTooltip: function (component, tooltip, node, element, event) {
+    var data = node.data.data;
+    var info = [
+      '<b>품목명:</b> ' + (data.itemName || '-'),
+      '<b>품목코드:</b> ' + (data.itemCode || '-'),
+      '<b>LOT번호:</b> ' + (data.lotNo || '-'),
+      '<b>생산일:</b> ' +
+        (data.productionDate
+          ? Ext.Date.format(data.productionDate, 'Y-m-d')
+          : '-'),
+      '<b>수량:</b> ' + (data.quantity || '-') + ' ' + (data.unit || ''),
+      '<b>작업지시:</b> ' + (data.workOrderNo || '-'),
+      '<b>공정:</b> ' + (data.processName || '-'),
+      '<b>추적구분:</b> ' +
+        (data.traceType === 'output'
+          ? '산출'
+          : data.traceType === 'input'
+            ? '투입'
+            : '-'),
+      '<b>비고:</b> ' + (data.remarkText || '-'),
+    ];
+
+    tooltip.setHtml(info.join('<br>'));
+  },
+
+  /**
+   * Tree 노드 클릭 이벤트
+   */
+  onNodeClick: function (chart, record, node, event) {
+    console.log('Selected node:', record.getData());
+
+    // 노드 상세 정보 표시
+    var data = record.getData();
+    var info = [
+      '<b>품목명:</b> ' + (data.itemName || '-'),
+      '<b>품목코드:</b> ' + (data.itemCode || '-'),
+      '<b>LOT번호:</b> ' + (data.lotNo || '-'),
+      '<b>생산일:</b> ' +
+        (data.productionDate
+          ? Ext.Date.format(data.productionDate, 'Y-m-d')
+          : '-'),
+      '<b>수량:</b> ' + (data.quantity || '-') + ' ' + (data.unit || ''),
+      '<b>작업지시:</b> ' + (data.workOrderNo || '-'),
+      '<b>공정:</b> ' + (data.processName || '-'),
+      '<b>추적구분:</b> ' +
+        (data.traceType === 'output'
+          ? '산출'
+          : data.traceType === 'input'
+            ? '투입'
+            : '-'),
+      '<b>비고:</b> ' + (data.remarkText || '-'),
+    ];
+
+    Ext.Msg.alert('노드 상세 정보', info.join('<br>'));
+  },
+
+  /**
+   * OrgChart 탭 활성화 이벤트
+   */
+  onOrgChartTabActivate: function () {
+    var me = this;
+    var view = me.getView();
+    var orgChartPanel = view.lookup('orgChartPanel');
+    var lotTree = view.lookup('lotTree');
+    var store = lotTree.getStore();
+
+    // Google Charts 라이브러리 로드
+    if (typeof google !== 'undefined' && google.charts) {
+      me.drawOrgChart(store);
+    } else {
+      // Google Charts 스크립트 로드
+      Ext.Loader.loadScript({
+        url: 'https://www.gstatic.com/charts/loader.js',
+        onLoad: function () {
+          google.charts.load('current', { packages: ['orgchart'] });
+          google.charts.setOnLoadCallback(function () {
+            me.drawOrgChart(store);
+          });
+        },
+        onError: function () {
+          orgChartPanel.setHtml(
+            '<div style="padding: 20px; color: red;">Google Charts 라이브러리를 로드할 수 없습니다.</div>',
+          );
+        },
+      });
+    }
+  },
+
+  /**
+   * OrgChart 그리기
+   */
+  drawOrgChart: function (store, selectedNode) {
+    var me = this;
+    var view = me.getView();
+    var orgChartPanel = view.lookup('orgChartPanel');
+
+    if (!orgChartPanel) {
+      console.error('orgChartPanel을 찾을 수 없습니다.');
+      return;
+    }
+
+    console.log(
+      'drawOrgChart called with store:',
+      store,
+      'selectedNode:',
+      selectedNode,
+    );
+
+    // Google Charts 라이브러리 확인
+    if (typeof google === 'undefined' || !google.visualization) {
+      console.log('Google Charts 로드 중...');
+      // Google Charts 스크립트 로드
+      var script = document.createElement('script');
+      script.src = 'https://www.gstatic.com/charts/loader.js';
+      script.onload = function () {
+        console.log('Google Charts 스크립트 로드 완료');
+        google.charts.load('current', { packages: ['orgchart'] });
+        google.charts.setOnLoadCallback(function () {
+          console.log('Google Charts 콜백 실행');
+          me.renderOrgChart(store, orgChartPanel, selectedNode);
+        });
+      };
+      script.onerror = function () {
+        orgChartPanel.setHtml(
+          '<div style="padding: 20px; color: red;">Google Charts 라이브러리를 로드할 수 없습니다.</div>',
+        );
+        console.error('Google Charts 로드 실패');
+      };
+      document.head.appendChild(script);
+    } else {
+      console.log('Google Charts 이미 로드됨');
+      me.renderOrgChart(store, orgChartPanel, selectedNode);
+    }
+  },
+
+  /**
+   * OrgChart 실제 렌더링
+   */
+  renderOrgChart: function (store, orgChartPanel, selectedNode) {
+    var me = this;
+
+    console.log('renderOrgChart called');
+
+    // Google Charts 라이브러리 재확인
+    if (typeof google === 'undefined' || !google.visualization) {
+      console.error('Google Charts 라이브러리가 아직 로드되지 않았습니다.');
+      orgChartPanel.setHtml(
+        '<div style="padding: 20px; color: red;">Google Charts 라이브러리 로드 실패</div>',
+      );
+      return;
+    }
+
+    var data = new google.visualization.DataTable();
+    data.addColumn('string', 'LOT');
+    data.addColumn('string', 'Parent');
+
+    var rows = [];
+    var drawn = {};
+
+    console.log('처리할 노드:', selectedNode);
+
+    // 선택된 노드와 그 자식 노드들만 처리
+    var rootNode = selectedNode || store.getRootNode();
+
+    // 선택된 노드 자신 처리
+    if (!rootNode.isRoot()) {
+      var nodeId = rootNode.get('lotNo') || rootNode.get('itemName');
+      var parentId = '';
+
+      var traceType = rootNode.get('traceType');
+      var badgeClass = '';
+      var badgeText = '';
+
+      if (traceType === 'input') {
+        badgeClass = 'badge-rm';
+        badgeText = '투입';
+      } else if (traceType === 'output') {
+        badgeClass = 'badge-fg';
+        badgeText = '산출';
+      } else {
+        badgeClass = 'badge-wip';
+        badgeText = '진행중';
+      }
+
+      var statusClass =
+        traceType === 'input'
+          ? 'status-normal'
+          : traceType === 'output'
+            ? 'status-normal'
+            : 'status-wip';
+
+      var htmlContent = `
+        <div class="lot-card ${statusClass}">
+          <div class="lot-header">
+            <span class="lot-id">${nodeId}</span>
+            <span class="lot-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="lot-body">
+            <div class="lot-line">${rootNode.get('itemName') || '-'}</div>
+            <div class="lot-line">수량: ${rootNode.get('quantity') || '-'}</div>
+          </div>
+          <div class="lot-footer">
+            <span>상태</span>
+            <strong>${rootNode.get('processName') || '-'}</strong>
+          </div>
+        </div>
+      `;
+
+      rows.push([
+        {
+          v: nodeId,
+          f: htmlContent,
+        },
+        parentId,
+      ]);
+      drawn[nodeId] = true;
+    }
+
+    // 자식 노드들 순회
+    rootNode.cascadeBy(function (node) {
+      if (node.isRoot()) return;
+
+      var nodeId = node.get('lotNo') || node.get('itemName');
+      var parentId =
+        node.parentNode && !node.parentNode.isRoot()
+          ? node.parentNode.get('lotNo') || node.parentNode.get('itemName')
+          : '';
+
+      if (drawn[nodeId]) return; // 중복 제거
+      drawn[nodeId] = true;
+
+      var data = node.getData();
+      var traceType = node.get('traceType');
+      var badgeClass = '';
+      var badgeText = '';
+
+      if (traceType === 'input') {
+        badgeClass = 'badge-rm';
+        badgeText = '투입';
+      } else if (traceType === 'output') {
+        badgeClass = 'badge-fg';
+        badgeText = '산출';
+      } else {
+        badgeClass = 'badge-wip';
+        badgeText = '진행중';
+      }
+
+      var statusClass =
+        traceType === 'input'
+          ? 'status-normal'
+          : traceType === 'output'
+            ? 'status-normal'
+            : 'status-wip';
+
+      var htmlContent = `
+        <div class="lot-card ${statusClass}">
+          <div class="lot-header">
+            <span class="lot-id">${nodeId}</span>
+            <span class="lot-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="lot-body">
+            <div class="lot-line">${node.get('itemName') || '-'}</div>
+            <div class="lot-line">수량: ${node.get('quantity') || '-'}</div>
+          </div>
+          <div class="lot-footer">
+            <span>상태</span>
+            <strong>${node.get('processName') || '-'}</strong>
+          </div>
+        </div>
+      `;
+
+      rows.push([
+        {
+          v: nodeId,
+          f: htmlContent,
+        },
+        parentId,
+      ]);
+    });
+
+    if (rows.length === 0) {
+      console.warn('표시할 데이터가 없습니다.');
+      rows.push([
+        {
+          v: 'NO_DATA',
+          f: '<div class="lot-card status-normal"><div class="lot-body">데이터가 없습니다.</div></div>',
+        },
+        '',
+      ]);
+    }
+
+    console.log('생성된 행 수:', rows.length);
+    data.addRows(rows);
+
+    var options = {
+      allowHtml: true,
+      size: 'medium',
+    };
+
+    try {
+      var el = orgChartPanel.getEl();
+      console.log('orgChartPanel 요소:', el);
+
+      if (!el) {
+        console.error('orgChartPanel 요소를 찾을 수 없습니다.');
+        orgChartPanel.setHtml(
+          '<div style="padding: 20px; color: red;">패널 요소를 찾을 수 없습니다.</div>',
+        );
+        return;
+      }
+
+      var orgChartDiv = el.dom.querySelector('#orgchart');
+      console.log('orgChart div:', orgChartDiv);
+
+      if (!orgChartDiv) {
+        console.error('#orgchart 요소를 찾을 수 없습니다.');
+        orgChartPanel.setHtml(
+          '<div style="padding: 20px; color: red;">#orgchart 요소를 찾을 수 없습니다.</div>',
+        );
+        return;
+      }
+
+      console.log('OrgChart 렌더링 시작...');
+      var chart = new google.visualization.OrgChart(orgChartDiv);
+      chart.draw(data, options);
+      console.log('OrgChart 렌더링 완료');
+    } catch (e) {
+      orgChartPanel.setHtml(
+        '<div style="padding: 20px; color: red;">OrgChart를 렌더링할 수 없습니다: ' +
+          e.message +
+          '</div>',
+      );
+      console.error('OrgChart 렌더링 오류:', e);
+    }
+  },
+});

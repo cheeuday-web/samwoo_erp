@@ -1,0 +1,65 @@
+@include extjs-button-small-ui(
+    $ui: 'btnCls_other12',
+    $background-color: #36485a,
+    $background-color-over: $base-color,
+    $background-color-pressed: $base-color,
+    $background-gradient-pressed: (
+      $base-color,
+      $base-color,
+      $base-color,
+    ),
+    $color: #fff,
+    $color-over: #fff,
+    $color-pressed: #fff,
+    $font-weight: bold,
+    $border-width: 1px,
+    $border-color: #36485a
+  )
+  .x-btn-text.x-btn-icon-top > .x-btn-icon-el-btnCls_other12-small {
+  margin-bottom: 6px;
+}
+
+.x-btn-icon-el-btnCls_other12-small {
+  height: 28px;
+}
+
+.icon_gw {
+  background: url(../resources/images/icon/gw_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_ma {
+  background: url(../resources/images/icon/ma_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_sa {
+  background: url(../resources/images/icon/sa_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_pr {
+  background: url(../resources/images/icon/pr_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_co {
+  background: url(../resources/images/icon/co_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_ac {
+  background: url(../resources/images/icon/ac_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_qc {
+  background: url(../resources/images/icon/qc_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_hr {
+  background: url(../resources/images/icon/hr_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_eis {
+  background: url(../resources/images/icon/eis_icon.png) no-repeat;
+  background-position: center center;
+}
+.icon_fav {
+  background: url(../resources/images/icon/fav_icon.png) no-repeat;
+  background-position: center center;
+}

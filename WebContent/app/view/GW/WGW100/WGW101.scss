@@ -1,0 +1,45 @@
+.tab{width:100%; height:100%; background-color: #fff; border-radius: 10px; margin: auto; text-align: center; font-family: $font-family}
+.tab .title{border-bottom: 1px solid #F2F2F2; padding-top: 10px;padding-bottom: 7px; padding-left: 25px;text-align: left;}
+.tab .title h2{font-size: 16px;  display: inline-block; font-weight: 600;margin-left: 20px; margin: auto; }
+.tab .title img{float: right; margin-right: 20px; margin-top: -4px; }
+.tab .list{margin:auto; width: 100%; text-align: left; padding: 20px 25px;-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;}
+.tab .list li{font-family: $font-family; list-style: none; font-size: 12px; color: #848484; padding-left:10px; background-color: cyan;  background:url("../resources/images/icon_list.gif") no-repeat 2px 8px; line-height: 24px;}
+.tab .list li span{display: inline-block; text-align: right; float: right;}
+.tab .list .point{color: $base-color; font-weight: bold; }
+.tab .list .point2{color: red; font-weight: bold; }
+.tab .list li a:hover {color: $font-color; cursor: pointer;}
+
+.tab .title_name{font-size: 14px; background-color: #f6f6f6; width:100%;  display: inline-block; font-weight: 500; margin: auto; }
+.tab .title_name button{width: 50%; height: 30px; padding: 1px 1px !important;}
+
+.base_table table {border-collapse: collapse; table-layout: fixed; width: 100%; border-right: none !important;}
+.base_table th {border-bottom:1px solid #aeaeae;border-top:1px solid #aeaeae !important; border-right:1px solid #aeaeae; background:#f3f3f3; padding:3px;   text-align: left;  line-height:20px; vertical-align:middle;  font-size:12px; font-weight:500; color:$font-color;}
+.base_table td {border-right:1px solid #e1e1e1; border-bottom:1px solid #e1e1e1;text-align: right; padding:6px; font-size:12px;  line-height:12px; vertical-align:middle;color:$font-color;font-weight:300;}
+.base_table td font {margin-right:15px;}
+.base_table th:nth-child(1) ,.base_table td:nth-child(1){width:55px;}
+.base_table th:last-child {border-right:none !important;}
+.base_table td:last-child {border-right:none !important;}
+
+.city, .Paris{padding:15px;}
+.red_point {color: red;}
+
+.wrap_comment {width:100%; position:relative; margin-bottom:15px;}
+.comment_img {position:absolute; width:56px; height:46px; padding-top:1px; text-align:center;}
+.comment_img font {display:block; height:28px; overflow:hidden; font-size:11px; line-height:14px;}
+.comment_img img {width:46px; height:46px; border-radius:50%;}
+.comment_txt {position:relative; border:1px solid #dddddd; padding:16px; margin-left:79px;}
+.comment_txt01 {padding-bottom:7px;}
+.comment_txt01 strong {color:$base-color; font-size:12px; cursor: pointer;}
+.comment_txt01 span {float:right;}
+.comment_txt img {position:absolute; top:17px; left:-9px;}
+.comment_txt02 {
+	line-height:20px;
+	white-space: pre-wrap !important;
+	white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+	white-space: -pre-wrap; /* Opera 4-6 */
+	white-space: -o-pre-wrap; /* Opera 7 */
+	word-wrap: break-word;
+}
+.cm_icon01 {color:#fff; background:#1bbf17; font-family:dotum; text-align: center;}
+.cm_icon02 {color:#fff; background:#175ebf; font-family:dotum; text-align: center;}
+.cm_icon03 {color:#fff; background:#f44336; font-family:dotum; text-align: center;}

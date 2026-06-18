@@ -1,0 +1,33 @@
+@include extjs-panel-ui(
+    $ui: 'panelCls_02',
+    $ui-header-color: #fff,
+    $ui-header-background-color: #2e2e2e,
+    $ui-header-glyph-color: #fff,
+    $ui-tool-glyph-color: #fff
+  )
+  .x-panel-header-panelCls_02-horizontal.x-header-noborder {
+  padding: 4px;
+}
+
+.x-panel-header-title-panelCls_02 > .x-title-text-panelCls_02 {
+  padding-top: 4px;
+}
+
+.x-panel-header-panelCls_02-vertical {
+  // border: 1px solid #002E6E !important;
+  padding: 15px 4px 15px 4px;
+}
+
+@include extjs-panel-ui(
+  $ui: 'panelCls_11',
+  $ui-body-background-color: #222b34,
+  $ui-header-background-color: #222b34,
+  $ui-header-border-color: #222b34,
+  $ui-header-color: #fff,
+  // $ui-header-font-size: 12px,
+  $ui-header-glyph-color: #fff,
+  // $ui-header-padding: 5px 10px 5px 10px,
+  $ui-tool-glyph-color: #fff,
+  $ui-border-width: 1px,
+  $ui-border-color: #222b34
+);

@@ -1,0 +1,365 @@
+Ext.define('iPlusERP.store.MA.WMA100.WMA126_ST', {
+	extend: 'Ext.app.ViewModel',
+	alias: 'viewmodel.WMA126_ST',
+	
+	stores: {
+		store_01: {
+
+			autoLoad: false,
+//			fields:[
+//				{name : 'ORDER_CLOSING_FLAG', type : 'bool' },
+//				{name : 'CNFRM_DATE', type: 'date', dateWriteFormat: 'Ymd',dateReadFormat: 'Ymd'},
+//				{name : 'DELIVERY_DATE', type: 'date', dateWriteFormat: 'Ymd',dateReadFormat: 'Ymd'},
+//				{name : 'CNFRM_DELIVERY_DATE', type: 'date', dateWriteFormat: 'Ymd',dateReadFormat: 'Ymd'},
+//				{name : 'CNFRM_DATE', type: 'date', dateWriteFormat: 'Ymd',dateReadFormat: 'Ymd'},
+//				{name : 'REQ_QTY', type : 'float' },
+//				{name : 'PURCHASE_QTY', type : 'float' },
+//				{name : 'ORDER_QTY', type : 'float' },
+//			],
+			proxy: {
+				type: 'ajax',
+				api: {
+//					create: Ext.manifest.api_url + '/com/MA/WMA100/jvWMA126_01_IUD',
+					update: Ext.manifest.api_url + '/com/MA/WMA100/jvWMA126_01_IUD',
+//					destroy: Ext.manifest.api_url + '/com/MA/WMA100/jvWMA126_01_IUD',
+					read: Ext.manifest.api_url + '/com/MA/WMA100/jvWMA126_01_LIST'
+				},
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					//그리드 row의 모든값 전송
+					writeAllFields: true,
+					//필수속성값
+					encode : true,
+					//server (request param id)
+					rootProperty: 'data'
+				},
+				//DB와 JAVA Servlet에서 오류 발생시 오류 메세지 처리----------------------------------------
+				listeners: {
+					exception: function(proxy, response, operation){
+						var obj = Ext.JSON.decode(response.responseText);
+						Ext.MessageBox.show({
+							title: '에러',
+							msg: obj.message,
+							icon: Ext.MessageBox.ERROR,
+							buttons: Ext.Msg.OK
+						});		
+					}
+				}
+			}
+        },
+        storeCombo_01: { // 계정
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO300/jvWCO302_01_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_Plant: {
+			autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				}
+			}
+        },       
+        cboStore_Factory: {
+			autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				api: {
+					read: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101'
+				},
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+
+        storeCombo_02: { // 대분류
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO310/jvWCO312_02_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_03: { // 중분류
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO310/jvWCO312_03_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_04: { // 소분류
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO310/jvWCO312_04_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_05: { // 사용구분
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_07: { // 대분류
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO310/jvWCO312_02_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_08: { // 중분류
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO310/jvWCO312_03_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_09: { // 소분류
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/CO/WCO310/jvWCO312_04_COMBO',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_10: { // 생산부서
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_11: { // 보관방법
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_12: { // 계량구분
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_13: { // 기본단위, 재고단위, 발주단위, 판매단위, 포장단위
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_14: { // 검사여부
+        	data: [
+        		{CODE_ID: true, CODE_NAME: '검사함'},
+        		{CODE_ID: false, CODE_NAME: '안함'}
+        	]
+        },
+        storeCombo_15: { // LOT관리여부
+        	data: [
+        		{CODE_ID: true, CODE_NAME: '관리함'},
+        		{CODE_ID: false, CODE_NAME: '안함'}
+        	]
+        },
+        storeCombo_16: { // 재고사용
+        	data: [
+        		{CODE_ID: '1', CODE_NAME: '사용'},
+        		{CODE_ID: '0', CODE_NAME: '미사용'}
+        	]
+        },
+        storeCombo_17: { // 내자/외자
+        	data: [
+        		{CODE_ID: '1', CODE_NAME: '내자'},
+        		{CODE_ID: '2', CODE_NAME: '외자'}
+        	]
+        },
+        storeCombo_18: { // 안전재고
+        	data: [
+        		{CODE_ID: true, CODE_NAME: '관리함'},
+        		{CODE_ID: false, CODE_NAME: '안함'}
+        	]
+        },
+        storeCombo_19: { // 재질
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+        storeCombo_20: { // 동박
+        	autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				},
+				writer: {
+					type: 'json',
+					writeAllFields: true,
+					encode : true,
+					rootProperty: 'data'
+				}
+			}
+        },
+		cboStore_Plant: {
+			autoLoad: false,
+			proxy: {
+				type: 'ajax',
+				url: Ext.manifest.api_url + '/com/common/jvStoreFunction_GetTCO101',
+				reader: {
+					type: 'json',
+					rootProperty: 'data'
+				}
+			}
+		},
+	}
+});

@@ -1,0 +1,35 @@
+@media print {
+	.page {
+	    margin: 0;
+	    border: initial;
+	    border-radius: initial;
+	    width: initial;
+	    min-height: initial;
+	    box-shadow: initial;
+	    background: initial;
+	    page-break-after: always;
+	}
+	.no-print-page {
+			display: none;
+	}
+}
+
+.btn {
+   margin: -20px 0 10px 0;
+}
+
+.btn button {
+   background: #333;
+   border: 1px solid #000;
+   color: #FFF;
+   font-size: 15px;
+   padding: 5px 10px;
+}
+
+.btn a:hover button {
+   background: #999;
+   border: 1px solid #666;
+   color: #FFF;
+   font-size: 15px;
+   padding: 5px 10px;
+}

@@ -1,0 +1,41 @@
+@include extjs-panel-ui(
+  $ui: 'panelCls00',
+  $ui-header-color: #fff,
+  $ui-header-background-color: $base-color
+);
+@include extjs-panel-ui(
+  $ui: 'panelCls01',
+  $ui-header-color: #000,
+  $ui-header-background-color: #ffff00
+);
+@include extjs-panel-ui(
+  $ui: 'panelCls02',
+  $ui-header-color: #000,
+  $ui-header-background-color: #cc99ff
+);
+@include extjs-panel-ui(
+  $ui: 'panelCls03',
+  $ui-header-color: #000,
+  $ui-header-background-color: #33cccc
+);
+@include extjs-panel-ui(
+  $ui: 'panelCls04',
+  $ui-header-color: #000,
+  $ui-header-background-color: #ff00ff
+);
+
+// .x-panel-header-panelCls01 .x-tool-tool-el {
+//   background-color: #000;
+// }
+
+// .x-panel-header-panelCls02 .x-tool-tool-el {
+//   background-color: #000;
+// }
+
+// .x-panel-header-panelCls03 .x-tool-tool-el {
+//   background-color: #000;
+// }
+
+// .x-panel-header-panelCls04 .x-tool-tool-el {
+//   background-color: #000;
+// }
